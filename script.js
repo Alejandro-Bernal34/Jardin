@@ -84,12 +84,36 @@ botonCartaFinal.addEventListener('click', () => {
     modal.classList.remove('oculto');
 });
 
-// 6. Lógica para cerrar la carta
-botonCerrar.addEventListener('click', () => {
-    modal.classList.add('oculto');
-});
+// ==========================================
+// 6. LÓGICA PARA ABRIR LAS CARTAS DE LAS FLORES (Versión de prueba)
+// ==========================================
+flores.forEach(flor => {
+    // Usamos 'click' normal ya que confirmamos que tus otros botones sí sirven con click/pointerdown
+    flor.addEventListener('click', (e) => {
+        e.stopPropagation();
+        
+        // Intentamos buscar el ID de la flor, o de la imagen que está adentro por si acaso
+        let idFlor = flor.id || flor.getAttribute('data-flor');
+        
+        // Si el ID está vacío, buscamos si la imagen de adentro tiene el ID
+        if (!idFlor) {
+            const imagenAdentro = flor.querySelector('img');
+            if (imagenAdentro) idFlor = imagenAdentro.id;
+        }
 
-const botonRegresar = document.getElementById('btnRegresar'); // Nuevo
+        console.log("Flor tocada con ID:", idFlor);
+
+        if (idFlor && cartasFlores[idFlor.toLowerCase().trim()]) {
+            const contenido = cartasFlores[idFlor.toLowerCase().trim()];
+            tituloCarta.innerText = contenido.titulo;
+            textoCarta.innerText = contenido.texto;
+            modal.classList.remove('oculto');
+        } else {
+            // Si el celular detecta el toque pero el ID está mal, te va a salir esta alerta
+            alert("¡Tocaste una flor! Pero su ID es '" + idFlor + "' y no coincide con tus mensajes.");
+        }
+    });
+});
 
 // NUEVO: Lógica para regresar a la pantalla de inicio
 botonRegresar.addEventListener('click', () => {
