@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Jardín de Delfi 🌸</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="contenedor-petalos"></div>
+    
+    <!-- Fondo -->
+    <div class="cielo">
+        <div class="luna"></div>
+        <div class="estrellas"></div>
+    </div>
+
+    <!-- Pantalla de inicio -->
+    <section class="inicio" id="inicio">
+
+        <h3>Para la persona que hace florecer mi vida...</h3>
+
+        <h1>El Jardín de Delfi</h1>
+
+        <p>
+            Feliz segundo mes ❤️
+        </p>
+
+        <button id="entrar">
+            Entrar al jardín
+        </button>
+
+    </section>
+
+    <!-- Jardín -->
+    <section class="jardin oculto" id="jardin">
+
+        <h2>Bienvenida, Princesita hermosa</h2>
+
+        <p class="frase">
+            Cada flor guarda un pedacito de nuestra historia.
+        </p>
+
+        <div class="flores">
+
+            <!-- Tulipán -->
+            <div class="flor" data-flor="tulipan">
+                <img src="https://api.iconify.design/noto:tulip.svg" class="imagen-flor" alt="Tulipán">
+                <span>Tulipán</span>
+            </div>
+
+            <!-- Rosa -->
+            <div class="flor" data-flor="rosa">
+                <img src="https://api.iconify.design/noto:rose.svg" class="imagen-flor" alt="Rosa">
+                <span>Rosa</span>
+            </div>
+
+            <!-- Loto -->
+            <div class="flor" data-flor="loto">
+                <img src="https://api.iconify.design/noto:lotus.svg" class="imagen-flor" alt="Loto">
+                <span>Loto</span>
+            </div>
+
+            <!-- Jazmín / Flor Blanca -->
+            <div class="flor" data-flor="jazmin">
+                <img src="https://api.iconify.design/noto:white-flower.svg" class="imagen-flor" alt="Jazmín">
+                <span>Jazmín</span>
+            </div>
+
+            <!-- Sakura -->
+            <div class="flor" data-flor="sakura">
+                <img src="https://api.iconify.design/noto:cherry-blossom.svg" class="imagen-flor" alt="Sakura">
+                <span>Sakura</span>
+            </div>
+
+        </div>
+
+        <!-- Botón para la carta final -->
+        <button id="btnCartaFinal" class="btn-carta-final">
+            Nuestra historia... ❤️
+        </button>
+
+        <!-- NUEVO: Botón para regresar al inicio -->
+        <button id="btnRegresar" class="btn-regresar">
+            Volver al inicio
+        </button>
+
+    </section>
+
+    <!-- Carta -->
+    <div class="modal oculto" id="modal">
+
+        <div class="carta">
+
+            <h2 id="tituloCarta"></h2>
+
+            <p id="textoCarta"></p>
+
+            <button id="cerrar">
+                Cerrar
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>
