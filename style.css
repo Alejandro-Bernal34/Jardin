@@ -383,3 +383,27 @@ button:hover {
         height: auto;
     }
 }
+
+/* --- ARREGLO MÁGICO PARA QUE LAS FLORES SE PUEDAN TOCAR EN CELULAR --- */
+.flor {
+    cursor: pointer;
+    
+    /* 1. Le dice al celular que no bloquee el toque con funciones de zoom o scroll */
+    touch-action: manipulation; 
+    
+    /* 2. Evita que al tocar la flor se ponga un cuadro azul feo de selección */
+    -webkit-tap-highlight-color: transparent;
+    
+    /* 3. Asegura que el navegador sepa que es un elemento interactivo */
+    pointer-events: auto !important; 
+}
+
+/* Evitamos que otros elementos transparentes se pongan encima de las flores y las tapen */
+#contenedor-petalos {
+    pointer-events: none !important;
+}
+
+.modal {
+    /* Aseguramos que la carta se ponga por encima de TODO cuando se abra */
+    z-index: 99999 !important;
+}
