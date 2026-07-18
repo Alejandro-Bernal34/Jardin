@@ -1,51 +1,44 @@
 /* ===========================
-   FUENTE
+   FUENTE Y CONFIGURACIÓN GENERAL
 =========================== */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
-/* ===========================
-   CONFIGURACIÓN GENERAL
-=========================== */
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body{
-   /* ==========================================
-   CAMBIAR TODA LA PÁGINA AL MISMO TIPO DE LETRA
-========================================== */
-    body, h1, h2, p, span, button {
+/* Aplicar la fuente cursiva/serif elegante a todo el proyecto */
+body, h1, h2, h3, p, span, button {
     font-family: 'Playfair Display', 'Georgia', cursive !important;
     font-style: italic !important;
 }
-    
-    /* Imagen fotorrealista completa */
+
+body {
     background-image: url('fondo.png'); 
     background-size: cover; 
-    background-position: center bottom; /* El pasto se queda fijo abajo */
+    background-position: center bottom;
     background-repeat: no-repeat;
+    background-attachment: fixed;
     color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 /* ===========================
-   ELEMENTOS DESACTIVADOS 
-   (Ya incluidos en la imagen realista)
+   ELEMENTOS DESACTIVADOS
 =========================== */
 .cielo, .luna, .estrellas {
     display: none !important;
 }
 
-/* ===========================
-   CLASES REUTILIZABLES
-=========================== */
 .oculto {
     display: none !important;
 }
 
 /* ===========================
-   INICIO
+   PANTALLA DE INICIO
 =========================== */
 .inicio {
     width: 100%;
@@ -55,17 +48,19 @@ body{
     justify-content: center;
     align-items: center;
     text-align: center;
-    background: rgba(7, 17, 31, 0.3); /* Un ligero filtro oscuro para leer mejor el texto */
+    background: rgba(7, 17, 31, 0.4); 
+    padding: 20px;
 }
 
 .inicio h1 {
-    font-size: 65px;
+    font-size: 4rem;
     margin: 15px 0;
     text-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
 }
 
 .inicio h3 {
     font-weight: 300;
+    font-size: 1.5rem;
     text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
 }
 
@@ -73,6 +68,7 @@ body{
     margin-top: 10px;
     color: #ffd8e7;
     font-weight: 600;
+    font-size: 1.2rem;
     text-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
 }
 
@@ -80,7 +76,7 @@ body{
    BOTONES
 =========================== */
 button {
-    margin-top: 40px;
+    margin-top: 30px;
     padding: 15px 45px;
     border: none;
     border-radius: 50px;
@@ -104,17 +100,18 @@ button:hover {
 =========================== */
 .jardin {
     width: 100%;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    background: rgba(7, 17, 31, 0.2);
+    background: rgba(7, 17, 31, 0.3);
+    padding: 40px 20px;
 }
 
 .jardin h2 {
-    font-size: 45px;
+    font-size: 2.5rem;
     margin-bottom: 10px;
     text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
 }
@@ -126,14 +123,15 @@ button:hover {
 }
 
 /* ===========================
-   FLORES (CONTENEDORES)
+   FLORES (CONTENEDOR RESPONSIVO)
 =========================== */
 .flores {
-    margin-top: 50px;
-    width: 600px;
+    margin: 40px auto;
+    width: 100%;
+    max-width: 600px; /* En PC se mantiene ordenado */
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 60px;
+    gap: 30px;
 }
 
 .flor {
@@ -142,54 +140,35 @@ button:hover {
     flex-direction: column;
     align-items: center;
     transition: .4s;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .flor span {
-    margin-top: 15px;
-    font-size: 18px;
+    margin-top: 10px;
+    font-size: 16px;
     color: #ffe8f1;
     font-weight: 600;
     text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
 }
 
 .flor:hover {
-    transform: translateY(-15px);
+    transform: translateY(-10px);
 }
 
-/* ===========================
-   DISEÑO DE LAS FLORES (ILUSTRACIONES GRANDES)
-=========================== */
 .imagen-flor {
-    width: 110px;  /* Tamaño más grande e imponente */
-    height: 110px;
+    width: 90px;  
+    height: 90px;
     object-fit: contain;
-    
-    /* Sombra suave negra y un ligero resplandor blanco alrededor de los pétalos */
     filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
-    
     animation: moverFlor 3.5s infinite ease-in-out;
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none; /* Hace que el click pase directo al contenedor .flor */
 }
 
-/* Animación de balanceo suave por el viento */
 @keyframes moverFlor {
     0% { transform: rotate(0deg) translateY(0px); }
-    50% { transform: rotate(5deg) translateY(-8px); } /* Sube y se inclina un poquito */
-    100% { transform: rotate(0deg) translateY(0px); }
+    50% { transform: rotate(5deg) translateY(-5px); }
 }
-
-/* Efecto al pasar el mouse por encima de la flor entera */
-.flor:hover .imagen-flor {
-    transform: scale(1.15); /* Crece un poquito extra cuando pones el cursor */
-    filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 25px rgba(255, 119, 170, 0.6)); /* Brilla rosa/blanco */
-}
-
-/* Colores de las flores */
-.tulipan { background: #ff9fc7; }
-.rosa { background: #ff5577; }
-.loto { background: #dca6ff; }
-.jazmin { background: #ffffff; }
-.sakura { background: #ffbdd8; }
 
 /* ===========================
    MODAL (LA CARTA)
@@ -200,210 +179,122 @@ button:hover {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(7, 17, 31, 0.8); 
-    backdrop-filter: blur(8px); /* Aplica un desenfoque muy elegante al fondo */
+    background: rgba(7, 17, 31, 0.85); 
+    backdrop-filter: blur(8px);
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 100;
+    z-index: 99999;
 }
 
 .carta {
     background: linear-gradient(135deg, #fff3f8, #ffffff);
     color: #332233;
-    padding: 40px;
+    padding: 30px;
     border-radius: 24px;
-    width: 90%;
-    max-width: 450px;
+    width: 85%;
+    max-width: 420px;
     text-align: center;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 10px rgba(255, 255, 255, 0.15);
-    animation: abrirCarta 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    animation: abrirCarta 0.3s ease-out;
 }
 
 @keyframes abrirCarta {
-    from { transform: scale(0.7); opacity: 0; }
+    from { transform: scale(0.85); opacity: 0; }
     to { transform: scale(1); opacity: 1; }
 }
 
 .carta h2 {
-    font-size: 28px;
+    font-size: 24px;
     color: #ff5577;
     margin-bottom: 15px;
 }
 
 .carta p {
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.6;
     color: #554455;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
-/* Botón cerrar específico para la carta */
 #cerrar {
-    margin-top: 0;
+    margin-top: 5px;
     background: #445566;
-    padding: 12px 35px;
-    font-size: 16px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    padding: 10px 30px;
+    font-size: 15px;
 }
 
-#cerrar:hover {
-    background: #234c73;
-    box-shadow: 0 6px 15px rgba(35, 76, 115, 0.4);
-}
 /* ===========================
-   BOTÓN CARTA FINAL
+   BOTONES ABAJO DEL JARDÍN
 =========================== */
 .btn-carta-final {
-    margin-top: 50px;
+    margin-top: 30px;
     background: linear-gradient(45deg, #ff5c97, #ff77aa);
-    padding: 15px 40px;
-    font-size: 16px;
-    letter-spacing: 1px;
-    box-shadow: 0 0 15px rgba(255, 92, 151, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.btn-carta-final:hover {
-    background: linear-gradient(45deg, #ff3380, #ff5c97);
-    box-shadow: 0 0 25px rgba(255, 51, 128, 0.8);
-    transform: scale(1.05) translateY(-3px);
-}
-
-/* ===========================
-   BOTÓN REGRESAR AL INICIO
-=========================== */
 .btn-regresar {
-    margin-top: 20px;
+    margin-top: 15px;
     background: transparent;
     border: 2px solid rgba(255, 255, 255, 0.6);
     color: white;
-    padding: 12px 30px;
+    padding: 10px 25px;
     font-size: 14px;
-    cursor: pointer;
-    border-radius: 25px; /* Lo hace más redondeado y estilizado */
-    transition: all 0.3s ease;
-    display: block; /* Para que se centre bien abajo del otro */
+    border-radius: 25px;
+    display: block;
     margin-left: auto;
     margin-right: auto;
 }
 
-.btn-regresar:hover {
-    background: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
-    transform: scale(1.05);
-}
-
-/* ==========================================
-   ANIMACIÓN DE PÉTALOS FLOTANTES (CSS)
-========================================== */
-
-/* Contenedor principal: cubre toda la pantalla y no interrumpe los clics */
+/* ===========================
+   PÉTALOS FLOTANTES
+=========================== */
 #contenedor-petalos {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    pointer-events: none; /* Importante: deja hacer clic a los botones de abajo */
-    z-index: 9999; /* Asegura que caigan por encima de todo */
+    pointer-events: none;
+    z-index: 999;
     overflow: hidden;
 }
 
-/* Estilo individual de cada pétalo */
 .petalo {
     position: absolute;
-    background-color: #ffb7c5; /* Rosa pastel suave */
-    border-radius: 150% 0 150% 0; /* Forma de pétalo orgánica */
+    background-color: #ffb7c5;
+    border-radius: 150% 0 150% 0;
     opacity: 0.8;
-    backdrop-filter: blur(1px); /* Un toque difuminado para suavidad */
-    box-shadow: 0 0 5px rgba(255, 183, 197, 0.5);
-    
-    /* Variables que controlaremos con JavaScript para que cada pétalo sea único */
     width: var(--size);
     height: var(--size);
-    top: -10%; /* Empiezan justo arriba de la pantalla */
+    top: -10%;
     left: var(--left-p);
-    
-    /* Iniciamos la animación */
     animation: caerYgirar var(--time) linear infinite;
     animation-delay: var(--delay);
 }
 
-/* Definición de la animación: Caer y Girar */
 @keyframes caerYgirar {
-    0% {
-        transform: translateY(0vh) translateX(0) rotate(0deg);
-        opacity: 0; /* Empiezan invisibles */
-    }
-    10% {
-        opacity: var(--opacity); /* Aparecen suavemente */
-    }
-    90% {
-        opacity: var(--opacity); /* Se mantienen visibles */
-    }
-    100% {
-        /* Terminan abajo de la pantalla, se mueven un poco a los lados y giran mucho */
-        transform: translateY(110vh) translateX(var(--drift)) rotate(var(--rotation));
-        opacity: 0; /* Desaparecen al final */
-    }
+    0% { transform: translateY(0vh) rotate(0deg); opacity: 0; }
+    10% { opacity: var(--opacity); }
+    90% { opacity: var(--opacity); }
+    100% { transform: translateY(110vh) translateX(var(--drift)) rotate(var(--rotation)); opacity: 0; }
 }
 
-/* --- INSTRUCCIONES ESPECIALES PARA CELULARES --- */
+/* ===========================
+   ADAPTACIÓN PARA CELULARES
+=========================== */
 @media (max-width: 600px) {
+    .inicio h1 { font-size: 2.5rem; }
+    .inicio h3 { font-size: 1.1rem; }
+    .jardin h2 { font-size: 1.8rem; }
     
-    /* 1. Arreglamos el fondo */
-    body {
-        /* Hacemos que la imagen de fondo no se corte y se adapte al alto */
-        background-attachment: scroll; /* A veces el fixed falla en celular */
-        background-size: cover; 
+    .flores {
+        grid-template-columns: repeat(2, 1fr); /* En cel se ven en pares para que quepan bien */
+        gap: 20px;
+        padding: 0 10px;
     }
-
-    /* 2. Arreglamos los textos principales */
-    h1 {
-        font-size: 2rem !important; /* Hacemos el título más chico para que no se corte */
-        padding: 0 10px; /* Le damos aire a los lados */
-    }
-
-    h2 {
-        font-size: 1.2rem !important;
-    }
-
-    /* 3. Arreglamos el contenedor de la carta/flores */
-    .contenedor, .jardin, .container, .carta { 
-        /* Busca cómo se llama tu contenedor principal y pon el nombre aquí */
-        width: 90% !important; /* Que ocupe casi todo el ancho del celular */
-        padding: 15px !important; /* Menos margen interno */
-        margin: 20px auto !important; /* Centrado y con aire arriba/abajo */
-    }
-
-    /* 4. Si tienes imágenes o elementos grandes, asegúrate que no se salgan */
-    img {
-        max-width: 100%;
-        height: auto;
-    }
-}
-
-/* --- ARREGLO MÁGICO PARA QUE LAS FLORES SE PUEDAN TOCAR EN CELULAR --- */
-.flor {
-    cursor: pointer;
     
-    /* 1. Le dice al celular que no bloquee el toque con funciones de zoom o scroll */
-    touch-action: manipulation; 
-    
-    /* 2. Evita que al tocar la flor se ponga un cuadro azul feo de selección */
-    -webkit-tap-highlight-color: transparent;
-    
-    /* 3. Asegura que el navegador sepa que es un elemento interactivo */
-    pointer-events: auto !important; 
-}
-
-/* Evitamos que otros elementos transparentes se pongan encima de las flores y las tapen */
-#contenedor-petalos {
-    pointer-events: none !important;
-}
-
-.modal {
-    /* Aseguramos que la carta se ponga por encima de TODO cuando se abra */
-    z-index: 99999 !important;
+    .imagen-flor {
+        width: 75px;
+        height: 75px;
+    }
 }
