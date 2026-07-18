@@ -370,7 +370,7 @@ button:hover {
     }
 
     /* 3. Arreglamos el contenedor de la carta/flores */
-    .contenedor, .jardin, .container { 
+    .contenedor, .jardin, .container, .carta { 
         /* Busca cómo se llama tu contenedor principal y pon el nombre aquí */
         width: 90% !important; /* Que ocupe casi todo el ancho del celular */
         padding: 15px !important; /* Menos margen interno */
